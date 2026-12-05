@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="gu"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#2b3a67">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Sabha">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png">
+<title>ગ્રુપ સભા હાજરી પત્રક</title>
+<style>
+:root{--bg:#f6f5f1;--card:#fff;--ink:#1d2433;--mute:#6b7280;--line:#e3e1d9;--pri:#2b3a67;--p:#1f7a4d;--a:#b42318;--c:#b7791f}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Noto Sans Gujarati","Shruti","Nirmala UI",system-ui,sans-serif}
+header{background:var(--pri);color:#fff;padding:14px 20px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+h1{margin:0;font-size:19px}
+main{max-width:980px;margin:0 auto;padding:16px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px}
+button,select,input{font:inherit;padding:7px 12px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink)}
+button{cursor:pointer}button:hover{border-color:var(--pri)}
+button.pri{background:var(--pri);color:#fff;border-color:var(--pri)}
+:focus-visible{outline:2px solid var(--pri);outline-offset:2px}
+.tabs{display:flex;gap:4px;border-bottom:2px solid var(--line);margin-bottom:14px}
+.tabs button{border:0;border-radius:6px 6px 0 0;background:none;padding:9px 16px}
+.tabs button.on{background:var(--card);border:1px solid var(--line);border-bottom-color:var(--card);margin-bottom:-2px;font-weight:600;color:var(--pri)}
+.sum{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:14px}
+.sum div{background:var(--card);border:1px solid var(--line);border-left-width:5px;border-radius:6px;padding:8px 12px}
+.sum b{font-size:22px}.sum span{color:var(--mute);font-size:13px;display:block}
+.sum .P{border-left-color:var(--p)}.sum .A{border-left-color:var(--a)}.sum .C{border-left-color:var(--c)}
+.wrap{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:8px}
+table{width:100%;border-collapse:collapse}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+th{background:#efede6;font-size:13px;position:sticky;top:0}
+td.n{white-space:normal;min-width:200px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.seg button{border:0;border-radius:0;padding:6px 0;min-width:36px;font-weight:600;background:#fff;color:var(--mute)}
+.seg button+button{border-left:1px solid var(--line)}
+.seg button.P.on{background:var(--p);color:#fff}.seg button.A.on{background:var(--a);color:#fff}.seg button.C.on{background:var(--c);color:#fff}
+.t{font-weight:700;text-align:center}
+.x{color:var(--mute);padding:3px 8px}
+label.ck{display:inline-flex;align-items:center;gap:6px;cursor:pointer}input[type=checkbox]{width:auto;padding:0;margin:0}td a{color:var(--pri);text-decoration:none}
+dialog{border:1px solid var(--line);border-radius:10px;padding:18px;width:min(420px,92vw)}
+dialog label{display:block;margin:8px 0 2px;font-size:13px;color:var(--mute)}dialog input,dialog select{width:100%}
+.empty{padding:24px;text-align:center;color:var(--mute)}
+.pc{color:var(--p)}.ac{color:var(--a)}.cc{color:var(--c)}
+body.locked header,body.locked main{display:none}
+#login{display:none;min-height:100vh;align-items:center;justify-content:center;padding:20px}
+body.locked #login{display:flex}
+#login form{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:26px 22px;width:min(360px,100%);box-shadow:0 4px 18px rgba(0,0,0,.06)}
+#login h2{margin:0 0 4px;color:var(--pri);font-size:20px}#login p.s{margin:0 0 14px;color:var(--mute);font-size:13px}
+#login label.f{display:block;margin:10px 0 3px;font-size:13px;color:var(--mute)}#login input[type=text],#login input[type=password]{width:100%;font-size:16px}
+#login button.pri{width:100%;margin-top:16px;padding:10px;font-size:16px}
+#lerr{color:var(--a);font-size:13px;min-height:18px;margin:8px 0 0}
+
+/* ---- v2 mobile-first layout ---- */
+header{padding:10px 14px;position:sticky;top:0;z-index:20;flex-wrap:nowrap}
+h1{font-size:17px}
+.menu{position:relative}
+.menu summary{list-style:none;cursor:pointer;width:38px;height:38px;display:flex;align-items:center;justify-content:center;border-radius:8px;background:rgba(255,255,255,.16);color:#fff;font-size:22px;line-height:1;user-select:none}
+.menu summary::-webkit-details-marker{display:none}
+.mp{position:absolute;right:0;top:44px;background:#fff;border:1px solid var(--line);border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.2);padding:6px;display:flex;flex-direction:column;min-width:170px}
+.mp button{border:0;text-align:left;padding:11px 12px;background:none}
+.mp button:hover{background:#f1efe8}
+main{max-width:760px;padding:12px}
+.top{display:flex;gap:8px;margin-bottom:8px}.top select{flex:1;min-width:0;font-size:16px;font-weight:600}
+.srch{width:100%;font-size:16px;margin-bottom:8px}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+.tools button{padding:6px 12px;font-size:14px}.tools .dng{color:var(--a)}
+.cols{margin-left:auto;display:flex;gap:10px;align-items:center;font-size:13px;color:var(--mute)}
+.tabs{display:flex;gap:4px;border:0;padding:4px;background:#e9e7df;border-radius:10px;margin-bottom:12px}
+.tabs button{flex:1;white-space:nowrap;padding:9px 2px;border:0;border-radius:8px;font-size:14px;margin:0;color:var(--mute);background:none}
+.tabs button.on{background:#fff;color:var(--pri);box-shadow:0 1px 3px rgba(0,0,0,.14);border:0;margin:0}
+.sum{grid-template-columns:repeat(3,1fr);gap:8px}
+.sum div{padding:8px 10px;border-left-width:4px}
+.sum b{font-size:20px}.sum b small{font-size:13px;color:var(--mute);font-weight:500;margin-left:2px}.sum span{font-size:12.5px}
+.row{display:grid;grid-template-columns:1fr auto;gap:6px 10px;align-items:center;background:var(--card);border:1px solid var(--line);border-left:5px solid #cfcdc4;border-radius:10px;padding:10px 12px;margin-bottom:8px}
+.row.sP{border-left-color:var(--p)}.row.sA{border-left-color:var(--a)}.row.sC{border-left-color:var(--c)}
+.nm{font-weight:600;line-height:1.4}
+.meta{font-size:12.5px;color:var(--mute)}.meta a{color:var(--pri);text-decoration:none;font-weight:500}
+.row .seg{border:0;gap:6px;overflow:visible;border-radius:0}
+.row .seg button,.row .seg button+button{width:42px;height:42px;min-width:0;padding:0;border:1.5px solid var(--line);border-radius:50%;font-size:15px;font-weight:700;background:#fff}
+.row .seg button.P{color:var(--p);border-color:var(--p)}.row .seg button.A{color:var(--a);border-color:var(--a)}.row .seg button.C{color:var(--c);border-color:var(--c)}
+.row .seg button.P.on{background:var(--p);color:#fff}.row .seg button.A.on{background:var(--a);color:#fff}.row .seg button.C.on{background:var(--c);color:#fff}
+.foot{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;font-size:12.5px;color:var(--mute);border-top:1px dashed var(--line);padding-top:5px}
+.foot .x{padding:4px 8px;border:0;background:none;color:var(--pri);font-size:13px}.foot .x[data-d]{color:var(--a)}
+.all{width:100%;padding:11px;font-weight:600;margin-top:4px}
+.wrap td:nth-child(2),.wrap th:nth-child(2){position:sticky;left:0;z-index:1}
+.wrap td{background:#fff}.wrap th{background:#efede6}.wrap th:nth-child(2){z-index:3}
+.wrap td.n{min-width:170px}.wrap th,.wrap td{padding:7px 9px}
+.wrap tr.tot td{background:#f7f6f1}.wrap tr.tot td:first-child{position:sticky;left:0}.wrap tr.tot td:nth-child(2){position:static}
+.wrap td.pc,.wrap td.ac,.wrap td.cc{font-weight:700;text-align:center}
+.wrap td:not(.n):not(.t){text-align:center}
+@media(min-width:700px){.row .seg button,.row .seg button+button{width:38px;height:38px}}
+</style></head><body class="locked">
+<div id="login"><form id="lf" autocomplete="on">
+<h2>ગ્રુપ સભા હાજરી પત્રક</h2><p class="s">Sign in to continue</p>
+<label class="f" for="lu">Username</label><input type="text" id="lu" name="username" autocomplete="username" autocapitalize="none" required>
+<label class="f" for="lp">Password</label><input type="password" id="lp" name="password" autocomplete="current-password" required>
+<label class="ck" style="margin-top:12px"><input type="checkbox" id="lr"> Remember me</label>
+<p id="lerr" role="alert"></p>
+<button class="pri" type="submit">Login</button>
+</form></div>
+<header><h1>ગ્રુપ સભા હાજરી પત્રક</h1>
+<details class="menu" id="menu"><summary aria-label="Menu">⋮</summary><div class="mp"><button id="out">Logout</button><button id="exp">Export CSV</button><button id="bak">Backup</button><button id="rst">Restore</button></div></details>
+<input type="file" id="file" accept=".json" hidden></header>
+<main>
+<div class="top"><select id="date" aria-label="Sabha date"></select><button class="pri" id="newDate">+ New date</button></div>
+<input id="q" class="srch" type="search" placeholder="Search name, ATM or mobile">
+<div class="tools"><button id="add">+ Add member</button><button id="delDate" class="dng">Delete date</button>
+<span class="cols">Show: <label class="ck"><input type="checkbox" id="cCity"> City</label><label class="ck"><input type="checkbox" id="cMob"> Mobile</label></span></div>
+<div class="tabs" id="tabs"></div>
+<div id="view"></div>
+</main>
+<dialog id="dlg"><form method="dialog" id="f">
+<h3 style="margin-top:0" id="dt">Add member</h3>
+<label>Name</label><input name="name" required>
+<label>Type</label><select name="type"><option>Aatmiy Sabhy</option><option>Group Sabhy</option></select>
+<label>Zone</label><input name="zone">
+<label>ATM No.</label><input name="atm">
+<label>City</label><input name="city">
+<label>Mobile number</label><input name="mob" type="tel">
+<div class="bar" style="margin:14px 0 0;justify-content:flex-end"><button type="button" id="delM" style="margin-right:auto;color:var(--a)">Delete member</button><button type="button" onclick="document.getElementById('dlg').close()">Cancel</button><button class="pri" value="ok">Save</button></div>
+</form></dialog>
+<dialog id="ddlg"><form id="df">
+<h3 style="margin-top:0">New sabha date</h3>
+<label for="dval">Choose date</label><input type="date" id="dval">
+<p id="derr" style="color:var(--a);margin:6px 0 0;font-size:13px" role="alert"></p>
+<div class="bar" style="margin:14px 0 0;justify-content:flex-end"><button type="button" onclick="document.getElementById('ddlg').close()">Cancel</button><button class="pri" type="button" id="dadd">Add date</button></div>
+</form></dialog>
+<dialog id="xdlg"><form id="xf">
+<h3 style="margin-top:0">Delete sabha report?</h3>
+<p>All attendance for <b id="xd"></b> will be permanently deleted. This cannot be undone.</p>
+<div class="bar" style="margin:14px 0 0;justify-content:flex-end"><button type="button" onclick="document.getElementById('xdlg').close()">Cancel</button><button class="pri" type="submit" style="background:var(--a);border-color:var(--a)">Delete</button></div>
+</form></dialog>
+<dialog id="mxdlg"><form id="mxf">
+<h3 style="margin-top:0">Delete member?</h3>
+<p><b id="mxn"></b> will be permanently removed from the member list, along with all their attendance records. This cannot be undone.</p>
+<div class="bar" style="margin:14px 0 0;justify-content:flex-end"><button type="button" onclick="document.getElementById('mxdlg').close()">Cancel</button><button class="pri" type="submit" style="background:var(--a);border-color:var(--a)">Delete</button></div>
+</form></dialog>
+<script>
+if(!window.HTMLDialogElement||!HTMLDialogElement.prototype.showModal){document.querySelectorAll("dialog").forEach(d=>{d.showModal=()=>d.setAttribute("open","");d.close=()=>d.removeAttribute("open")})}
+function toast(t){let e=document.getElementById("toast");if(!e){e=document.createElement("div");e.id="toast";e.style.cssText="position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#1d2433;color:#fff;padding:10px 18px;border-radius:8px;z-index:99";document.body.appendChild(e)}
+  e.textContent=t;e.style.display="block";clearTimeout(e._t);e._t=setTimeout(()=>e.style.display="none",2500)}
+const SEED_M=[
+[2,148,"હરેશભાઈ ધનજીભાઈ ખોલિયા"],[2,199,"રજનીકાંત ભાઈ છગનભાઈ ચૌહાણ"],[2,200,"દિપકભાઈ પરસોત્તમભાઈ ચૌહાણ"],[2,225,"મનસુખભાઈ કલ્યાણભાઈ પરમાર"],[2,335,"હરિકૃષ્ણ દિપકભાઈ ચૌહાણ"],[2,375,"ચંદુભાઈ પોપટભાઈ દુધાત"],[2,434,"જયેશભાઈ ઉકાભાઈ પટેલ"],[2,552,"અશોકભાઈ પ્રાગજીભાઈ સાપરિયા"],[2,562,"જગદીશભાઈ છગનભાઈ ચૌહાણ"],[2,563,"ઘનશ્યામભાઈ ધીરુભાઈ દુધાત"],[2,597,"સુરેશભાઈ વીરચંદભાઈ પટેલ"],[2,598,"દુર્લભભાઈ કેશવભાઈ ચોડવડીયા (ડી.કે)"],[2,610,"પિયુષભાઈ શામજીભાઈ કુકડિયા"],[2,774,"શૈલેષભાઈ પ્રભુભાઈ પરમાર"],[2,775,"મનિષભાઈ બહેચરભાઈ પટેલ"],[2,977,"પ્રતિકભાઈ કીરીટભાઈ પટેલ"],[2,558,"રતીલાલભાઈ નારણભાઈ પટેલ"],[2,1329,"અજયભાઈ બાલુભાઈ સોલંકી"],[2,1394,"વિશાલભાઈ મનસુખભાઈ પરમાર"],[2,1393,"પ્રિતેશભાઈ ચંદુભાઈ દુધાત"],[2,1395,"જૈમીનભાઈ રમણીકભાઈ ચૌહાણ"],[2,1493,"રવિભાઈ રમણીકભાઈ ચૌહાણ"]];
+const MOB_M=["96012 90776","96012 90705","96012 90791","96012 90709","96012 90792","96012 90710","96012 90765","96012 90711","96012 90775","96012 90708","96012 90702","96012 90707","96012 90706","96012 90718","96012 90748","76230 09700","96012 90731","97252 02969","96012 90730","96012 93310","96012 90248","96012 90703"];
+const MOB_G=["85111 51407","84691 41236","96012 90771","96012 76790","94288 82550","94268 95285","85111 76751","84015 58510","98248 76981","70691 92547","90540 74837","99096 65069"];
+const SEED_G=["હરિનંદનભાઈ દિપકભાઈ ચૌહાણ","ચિંતનભાઈ કીરીટભાઈ પટેલ","સંજયભાઈ નાગજીભાઈ રામપરીયા","દિક્ષિતભાઈ પ્રવીણભાઈ પટેલ","રમેશભાઈ મોહનભાઈ ચોટલિયા","પ્રવીણભાઈ બાલુભાઈ સોલંકી","જૈમીનભાઈ મનીષભાઈ પટેલ","મનોજભાઈ ઝીણાભાઈ રાદડીયા","પ્રતિકભાઈ મોહનભાઈ વાગડીયા","રૂષભભાઈ મનીષભાઈ ભીમાણી","જેનિશભાઈ ઘનશ્યામભાઈ ઉમરેટીયા","યજ્ઞેશભાઈ રમેશભાઈ પરમાર"];
+const KEY="sabha-attendance-v1";
+const AT="Aatmiy Sabhy",GT="Group Sabhy";
+const L={P:"Present",A:"Absent",C:"Chithi"};
+let S,tab=AT,editId=null;
+
+function seed(){
+  let id=1;const members=[],att={};const d="2026-12-04";att[d]={};
+  SEED_M.forEach(([z,a,n],i)=>{members.push({id,type:AT,zone:String(z),atm:String(a),name:n,city:"NAVSARI",mob:MOB_M[i]});att[d][id]=(a==597||a==598)?"A":"P";id++});
+  SEED_G.forEach((n,i)=>{members.push({id,type:GT,zone:"",atm:String(i+1),name:n,city:"NAVSARI",mob:MOB_G[i]});att[d][id]=[2,6].includes(i+1)?"C":(i+1==11?"A":"P");id++});
+  return{members,att,next:id,date:d};
+}
+function load(){try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}if(!S||!S.members)S=seed();if(!S.times)S.times={};if(!S.cols)S.cols={city:true,mob:true};
+  const mp={};seed().members.forEach(m=>{mp[m.type+"|"+m.name]=m});
+  S.members.forEach(m=>{const x=mp[m.type+"|"+m.name];if(m.city===undefined)m.city=x?x.city:"";if(m.mob===undefined)m.mob=x?x.mob:""})}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){alert("Could not save to browser storage.")}}
+const $=s=>document.querySelector(s);
+const dates=()=>Object.keys(S.att).sort();
+const fmt=d=>{const[y,m,x]=d.split("-");return `${+x}-${+m}-${y.slice(2)}`};
+const mon=d=>d.slice(0,7);
+const monName=m=>new Date(m+"-01").toLocaleString("en",{month:"long",year:"numeric"});
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+function nowTime(){return new Date().toLocaleTimeString("en-IN",{hour:"2-digit",minute:"2-digit",hour12:true}).toUpperCase()}
+function setStatus(id,k){const a=(S.att[S.date]=S.att[S.date]||{}),t=(S.times[S.date]=S.times[S.date]||{});
+  if(k=="P"){if(a[id]!="P"||!t[id])t[id]=nowTime()}else delete t[id];a[id]=k}
+function renderDates(){
+  const ds=dates();if(!ds.includes(S.date))S.date=ds[ds.length-1]||"";
+  $("#date").innerHTML=ds.map(d=>`<option value="${d}" ${d==S.date?"selected":""}>${fmt(d)}</option>`).join("")||"<option>No dates</option>";
+}
+function renderTabs(){
+  const t=[[AT,"Aatmiy Sabhy"],[GT,"Group Sabhy"],["M","Monthly"]];
+  $("#tabs").innerHTML=t.map(([k,n])=>`<button class="${tab==k?"on":""}" data-t="${k}">${n}</button>`).join("");
+}
+/* English <-> Gujarati search: transliterate Gujarati to Latin, then compare loose consonant skeletons */
+const GC={ક:"k",ખ:"kh",ગ:"g",ઘ:"gh",ચ:"ch",છ:"chh",જ:"j",ઝ:"jh",ટ:"t",ઠ:"th",ડ:"d",ઢ:"dh",ણ:"n",ત:"t",થ:"th",દ:"d",ધ:"dh",ન:"n",પ:"p",ફ:"ph",બ:"b",ભ:"bh",મ:"m",ય:"y",ર:"r",લ:"l",ળ:"l",વ:"v",શ:"sh",ષ:"sh",સ:"s",હ:"h"};
+const GV={અ:"a",આ:"aa",ઇ:"i",ઈ:"ee",ઉ:"u",ઊ:"oo",ઋ:"ru",એ:"e",ઐ:"ai",ઓ:"o",ઔ:"au"};
+const GM={"ા":"aa","િ":"i","ી":"ee","ુ":"u","ૂ":"oo","ે":"e","ૈ":"ai","ો":"o","ૌ":"au","ૃ":"ru","ં":"n","ઁ":"n","ઃ":"h"};
+function translit(t){let o="",ch=[...t];
+  for(let i=0;i<ch.length;i++){const c=ch[i],n=ch[i+1];
+    if(GC[c]){o+=GC[c];if(n==="્")i++;else if(!GM[n]||n==="ં"||n==="ઁ"||n==="ઃ")o+="a"}
+    else if(GM[c])o+=GM[c];else if(GV[c])o+=GV[c];else if(c!=="્")o+=c}
+  return o}
+function skel(s){return s.toLowerCase().replace(/chh?/g,"C").replace(/sh/g,"S").replace(/([a-z])h/g,"$1").replace(/x/g,"ks").replace(/w/g,"v").replace(/z/g,"j").replace(/[cq]/g,"k").replace(/[aeiou]/g,"").replace(/[^a-zA-Z]/g,"").replace(/(.)\1+/g,"$1")}
+const SK=new Map();
+function nameSkel(n){if(!SK.has(n))SK.set(n,skel(translit(n)));return SK.get(n)}
+function matches(m){const q=$("#q").value.trim().toLowerCase();if(!q)return true;
+  const qd=q.replace(/\s/g,"");if(m.name.toLowerCase().includes(q)||m.atm.includes(q)||(m.city||"").toLowerCase().includes(q)||(/\d/.test(qd)&&(m.mob||"").replace(/\s/g,"").includes(qd)))return true;
+  if(!/^[\x00-\x7f]+$/.test(q))return false;
+  const ns=nameSkel(m.name);
+  return q.split(/\s+/).every(w=>{const k=skel(w);return!k||ns.includes(k)})}
+
+function renderView(){
+  renderTabs();$("#cCity").checked=!!S.cols.city;$("#cMob").checked=!!S.cols.mob;
+  if(tab=="M")return renderMonthly();
+  if(!S.date){$("#view").innerHTML='<div class="empty">Add a sabha date to start marking attendance.</div>';return}
+  const all=S.members.filter(m=>m.type==tab),a=S.att[S.date]||{},tm=S.times[S.date]||{};
+  const cnt={P:0,A:0,C:0};all.forEach(m=>{if(a[m.id])cnt[a[m.id]]++});
+  const sum=["P","A","C"].map(k=>`<div class="${k}"><b>${cnt[k]}<small>/${all.length}</small></b><span>${L[k]}</span></div>`).join("");
+  const rows=all.filter(matches).map(m=>{const v=a[m.id]||"";
+    const parts=[m.type==AT?"ATM "+esc(m.atm):"No. "+esc(m.atm)];
+    if(m.type==AT&&m.zone)parts.push("Zone "+esc(m.zone));
+    if(S.cols.city&&m.city)parts.push(esc(m.city));
+    const mob=S.cols.mob&&m.mob?`<div class="meta"><a href="tel:${esc(m.mob.replace(/\s/g,""))}">${esc(m.mob)}</a></div>`:"";
+    return`<div class="row s${v}"><div class="info"><div class="nm">${esc(m.name)}</div><div class="meta">${parts.join(" · ")}</div>${mob}</div>
+     <div class="seg">${["P","A","C"].map(k=>`<button class="${k} ${v==k?"on":""}" data-m="${m.id}" data-s="${k}" title="${L[k]}" aria-label="${L[k]}">${k}</button>`).join("")}</div>
+     <div class="foot"><span>Time: ${v=="P"&&tm[m.id]?tm[m.id]:"-"}</span><span><button class="x" data-e="${m.id}">✎ Edit</button><button class="x" data-d="${m.id}" title="Reset attendance">✕ Reset</button></span></div></div>`}).join("");
+  $("#view").innerHTML=`<div class="sum">${sum}</div>${rows||'<div class="empty">No members found.</div>'}<button id="allP" class="all">Mark all ${L.P}</button>`;
+}
+
+function renderMonthly(){
+  const ms=[...new Set(dates().map(mon))];
+  if(!ms.length){$("#view").innerHTML='<div class="empty">No sabha dates yet.</div>';return}
+  const cur=ms.includes(window._m)?window._m:mon(S.date)||ms[ms.length-1];window._m=cur;
+  const ds=dates().filter(d=>mon(d)==cur);
+  const block=(type)=>{
+    const all=S.members.filter(m=>m.type==type&&matches(m));
+    const body=all.map(m=>{let t=0;const cells=ds.map(d=>{const v=(S.att[d]||{})[m.id];if(v=="P")t++;return`<td class="${v=="P"?"pc":v=="A"?"ac":v=="C"?"cc":""}">${v||"-"}</td>`}).join("");
+      return`<tr><td>${esc(m.atm)}</td><td class="n">${esc(m.name)}${(S.cols.city&&m.city)||(S.cols.mob&&m.mob)?`<div class="meta">${[S.cols.city&&m.city?esc(m.city):"",S.cols.mob&&m.mob?`<a href="tel:${esc(m.mob.replace(/\s/g,""))}">${esc(m.mob)}</a>`:""].filter(Boolean).join(" · ")}</div>`:""}</td>${cells}<td class="t">${t}</td></tr>`}).join("");
+    const tot=["P","A","C"].map(k=>`<tr class="tot"><td colspan="2"><b>${L[k]}</b></td>${ds.map(d=>{const a=S.att[d]||{};const n=S.members.filter(m=>m.type==type&&a[m.id]==k).length;return`<td>${n} / ${S.members.filter(m=>m.type==type).length}</td>`}).join("")}<td></td></tr>`).join("");
+    return`<h3>${type}</h3><div class="wrap"><table><thead><tr><th>No.</th><th>Name</th>${ds.map(d=>`<th>${fmt(d)}</th>`).join("")}<th>Month Total</th></tr></thead><tbody>${body}${tot}</tbody></table></div>`};
+  $("#view").innerHTML=`<div class="bar"><select id="mSel">${ms.map(m=>`<option value="${m}" ${m==cur?"selected":""}>${monName(m)}</option>`).join("")}</select></div><p class="meta" style="margin:0 0 8px">P = Present · A = Absent · C = Chithi</p>${block(AT)}${block(GT)}`;
+}
+
+/* events */
+document.addEventListener("click",e=>{
+  const t=e.target.closest("button");if(!t)return;
+  if(t.dataset.t){tab=t.dataset.t;renderView()}
+  else if(t.dataset.m){setStatus(t.dataset.m,t.dataset.s);save();renderView()}
+  else if(t.dataset.d){const id=t.dataset.d;if(S.att[S.date])delete S.att[S.date][id];if(S.times[S.date])delete S.times[S.date][id];save();renderView();toast("Attendance reset")}
+  else if(t.dataset.e)openDlg(S.members.find(x=>x.id==t.dataset.e));
+});
+document.addEventListener("change",e=>{if(e.target.id=="mSel"){window._m=e.target.value;renderView()}});
+$("#date").onchange=e=>{S.date=e.target.value;save();renderView()};
+$("#q").oninput=renderView;
+$("#cCity").onchange=e=>{S.cols.city=e.target.checked;save();renderView()};
+$("#cMob").onchange=e=>{S.cols.mob=e.target.checked;save();renderView()};
+$("#newDate").onclick=()=>{const t=new Date(),z=n=>String(n).padStart(2,"0");
+  $("#dval").value=`${t.getFullYear()}-${z(t.getMonth()+1)}-${z(t.getDate())}`;$("#derr").textContent="";$("#ddlg").showModal()};
+function addDate(){
+  try{const d=$("#dval").value;
+    if(!/^\d{4}-\d{2}-\d{2}$/.test(d)){$("#derr").textContent="Please choose a date.";return}
+    const had=!!S.att[d];if(!had)S.att[d]={};S.date=d;save();$("#ddlg").close();renderDates();renderView();
+    toast(had?`Opened ${fmt(d)}`:`Added sabha date ${fmt(d)}`)}
+  catch(err){$("#derr").textContent="Could not add date: "+err.message}}
+$("#dadd").onclick=addDate;
+$("#df").onsubmit=e=>{e.preventDefault();addDate()};
+$("#delDate").onclick=()=>{if(!S.date){alert("No sabha date to delete.");return}$("#xd").textContent=fmt(S.date);$("#xdlg").showModal()};
+$("#xf").onsubmit=e=>{e.preventDefault();delete S.att[S.date];delete S.times[S.date];save();$("#xdlg").close();renderDates();renderView()};
+document.addEventListener("click",e=>{if(e.target.id=="allP"){S.members.filter(m=>m.type==tab).forEach(m=>{if((S.att[S.date]||{})[m.id]!="P")setStatus(m.id,"P")});save();renderView()}});
+$("#add").onclick=()=>openDlg(null);
+function openDlg(m){editId=m?m.id:null;$("#dt").textContent=m?"Edit member":"Add member";const f=$("#f");
+  f.name.value=m?m.name:"";f.type.value=m?m.type:tab==GT?GT:AT;f.zone.value=m?m.zone:"2";f.atm.value=m?m.atm:"";f.city.value=m?(m.city||""):"NAVSARI";f.mob.value=m?(m.mob||""):"";$("#delM").style.display=m?"":"none";$("#dlg").showModal()}
+$("#delM").onclick=()=>{const m=S.members.find(x=>x.id==editId);if(!m)return;$("#mxn").textContent=m.name;$("#mxdlg").showModal()};
+$("#mxf").onsubmit=e=>{e.preventDefault();const id=editId;S.members=S.members.filter(x=>x.id!=id);
+  Object.keys(S.att).forEach(d=>{delete S.att[d][id];if(S.times[d])delete S.times[d][id]});
+  save();$("#mxdlg").close();$("#dlg").close();renderView();toast("Member deleted")};
+$("#f").onsubmit=e=>{if(e.submitter.value!="ok")return;const f=e.target;
+  const o={name:f.name.value.trim(),type:f.type.value,zone:f.zone.value.trim(),atm:f.atm.value.trim(),city:f.city.value.trim(),mob:f.mob.value.trim()};
+  if(editId)Object.assign(S.members.find(x=>x.id==editId),o);else S.members.push({id:S.next++,...o});
+  save();renderView()};
+$("#exp").onclick=()=>{
+  const ds=dates();const rows=[["Zone","ATM No.","Name","Type","City","Mobile",...ds.map(fmt),"Total"]];
+  S.members.forEach(m=>{let t=0;const c=ds.map(d=>{const v=(S.att[d]||{})[m.id];if(v=="P")t++;return v?L[v]:""});rows.push([m.zone,m.atm,m.name,m.type,m.city||"",m.mob||"",...c,t])});
+  const csv="\ufeff"+rows.map(r=>r.map(v=>`"${String(v).replace(/"/g,'""')}"`).join(",")).join("\n");
+  dl(csv,"text/csv","sabha-attendance.csv")};
+$("#bak").onclick=()=>dl(JSON.stringify(S),"application/json","sabha-backup.json");
+$("#rst").onclick=()=>$("#file").click();
+$("#file").onchange=e=>{const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(!d.members||!d.att)throw 0;S=d;save();renderDates();renderView()}catch(x){alert("Not a valid backup file.")}};r.readAsText(e.target.files[0])};
+function dl(txt,type,name){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([txt],{type}));a.download=name;a.click()}
+
+load();renderDates();renderView();
+document.addEventListener("click",e=>{const m=$("#menu");if(m.open&&(!m.contains(e.target)||e.target.closest(".mp button")))m.open=false});
+/* login: fixed credentials (a light gate only; the code is visible to anyone who opens the file) */
+const U="group sabha",PW="1234",AK="sabha-auth";
+function authed(){try{return localStorage.getItem(AK)==="1"||sessionStorage.getItem(AK)==="1"}catch(e){return false}}
+function lock(on){document.body.classList.toggle("locked",on);if(on){$("#lp").value="";$("#lerr").textContent=""}}
+$("#lf").onsubmit=e=>{e.preventDefault();
+  if($("#lu").value.trim().toLowerCase()===U&&$("#lp").value===PW){
+    try{if($("#lr").checked)localStorage.setItem(AK,"1");else sessionStorage.setItem(AK,"1")}catch(x){}
+    lock(false);renderView()}
+  else $("#lerr").textContent="Incorrect username or password."};
+$("#out").onclick=()=>{try{localStorage.removeItem(AK);sessionStorage.removeItem(AK)}catch(x){}lock(true)};
+lock(!authed());
+if("serviceWorker" in navigator&&location.protocol.indexOf("http")===0)navigator.serviceWorker.register("sw.js").catch(()=>{});
+</script></body></html>
